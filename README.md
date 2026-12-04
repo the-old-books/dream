@@ -1,8 +1,8 @@
 # 紅樓夢 · Dream of the Red Chamber
 
-The received 120-chapter novel, with chapter paintings by Sun Wen. Joly’s
-English sits beside the Chinese in chapters 1–56. The remaining chapters
-continue in Chinese.
+The received 120-chapter novel, with paintings from the Qing album credited
+to Sun Wen and Sun Yunmo. Joly’s English sits beside the Chinese in
+chapters 1–56. The remaining chapters continue in Chinese.
 
 ## Build
 
@@ -38,10 +38,11 @@ received tradition. The reading edition repairs the listed missing
 characters while preserving the source files. A full collation against a
 single historical witness remains to be done. [Chinese input dataset](https://github.com/Huangtuzhi/reality-of-Dream-of-Red-Mansions) · [1791 edition at the Library of Congress](https://www.loc.gov/item/2021666448/) · [Chinese collation](data/chinese-collation.json)
 
-The English is Henry Bencraft Joly’s two historical volumes as preserved
+The English is H. Bencraft Joly’s two historical volumes as preserved
 by Project Gutenberg. Chapter couplets sit with the chapter titles, and
 the translation’s end matter stays outside the narrative. Joly’s
 translation ends at chapter 56. [Volume I](https://www.gutenberg.org/ebooks/9603) · [Volume II](https://www.gutenberg.org/ebooks/9604)
 
-The illustrated chapter sequence uses the supplied Sun Wen scans.
+The illustrated chapter sequence uses the supplied scans of the Lüshun
+Museum album.
 [Illustrations](img/README.md)
