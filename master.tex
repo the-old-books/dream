@@ -1,0 +1,209 @@
+\documentclass[11pt,twoside,openany]{book}
+\usepackage[
+  paperwidth=7in,paperheight=10in,inner=.83in,outer=.65in,
+  top=.84in,bottom=.79in,headheight=15pt,headsep=18pt,footskip=24pt
+]{geometry}
+\usepackage{fontspec}
+\usepackage{luatexja-fontspec}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+
+\setmainfont{Libertinus Serif}
+\setmainjfont[Renderer=HarfBuzz,Scale=.98]{Source Han Serif TC}
+\IfFontExistsTF{IM FELL English SC}
+  {\newfontfamily\DisplayFont{IM FELL English SC}}
+  {\newfontfamily\DisplayFont{Libertinus Serif Display}}
+
+\definecolor{Ink}{HTML}{25201C}
+\definecolor{Seal}{HTML}{902D23}
+\definecolor{Copper}{HTML}{746455}
+\definecolor{Rule}{HTML}{C6B49C}
+\hypersetup{
+  pdftitle={Dream of the Red Chamber},pdfauthor={Cao Xueqin},
+  pdfsubject={紅樓夢}
+}
+\AtBeginDocument{\color{Ink}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\ContentsLink}[1]{\hyperlink{dream.contents}{#1}}
+\newcommand{\ChapterNumber}{}
+\newcommand{\ChapterDestination}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\color{Copper}\ContentsLink{Dream of the Red Chamber}}
+\fancyhead[RO]{\small\color{Copper}\ContentsLink{第\ChapterNumber 回}}
+\fancyfoot[LE,RO]{\small\color{Seal}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\small\color{Seal}\thepage}%
+}
+
+\renewcommand{\cfttoctitlefont}{\DisplayFont\Huge\color{Ink}}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont\color{Copper}}
+\renewcommand{\cftpartfont}{\normalfont\large\color{Seal}}
+\setlength{\cftbeforechapskip}{.24em}
+\setlength{\cftchapindent}{1em}
+\setlength{\cftchapnumwidth}{3em}
+
+\newcommand{\SealRule}{{\color{Seal}\rule{2.3em}{.7pt}}}
+\newcommand{\Frontispiece}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{.57in}
+    {\color{Seal}\fontsize{45}{54}\selectfont 紅樓夢\par}
+    \vspace{.62em}
+    \SealRule\par
+    \vspace{1.16em}
+    {\DisplayFont\fontsize{32}{37}\selectfont Dream of the Red Chamber\par}
+    \vspace{1.55em}
+    {\fontsize{14}{19}\selectfont 曹雪芹\quad Cao Xueqin\par}
+    \vfill
+    \includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{img/chapters/001第1回 石頭記大觀園全景.jpg}\par
+    \vspace{.55em}
+    {\small\color{Copper}大觀園\par}
+    \vspace*{.34in}
+  \end{titlepage}%
+}
+
+\newcommand{\Book}[3]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \phantomsection\addcontentsline{toc}{part}{#1}%
+  \vspace*{.27\textheight}
+  \begin{center}
+    {\color{Seal}\small #2--#3\par}
+    \vspace{1.2em}
+    {\fontsize{41}{52}\selectfont #1\par}
+    \vspace{1.5em}
+    \SealRule
+  \end{center}%
+  \clearpage
+}
+
+\newcommand{\Chapter}[1]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \renewcommand{\ChapterNumber}{#1}%
+  \renewcommand{\ChapterDestination}{chapter.#1}%
+}
+\newcommand{\ChapterTitle}[2]{%
+  \phantomsection\hypertarget{\ChapterDestination}{}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\ChapterNumber}#1}%
+  \vspace*{.48in}
+  {\color{Seal}\large 第\ChapterNumber 回\par}
+  \vspace{.42em}
+  {\fontsize{23}{32}\selectfont #1\par}
+  \IfBlankTF{#2}{}{%
+    \vspace{.42em}
+    {\large\itshape\color{Copper}\RaggedRight #2\par}%
+  }%
+  \vspace{.55em}
+  \SealRule\par
+  \vspace{1.42em}
+}
+
+\newcommand{\VerseBreak}{\par\noindent}
+\newcommand{\eA}[1]{#1}
+\newcommand{\zA}[1]{#1}
+\newcommand{\eR}[1]{#1}
+\newcommand{\zR}[1]{#1}
+\newlength{\VerseWidth}
+\setlength{\VerseWidth}{\dimexpr(.5\textwidth-.16in)\relax}
+\newsavebox{\PairedBlock}
+\newsavebox{\Plate}
+\newcommand{\VerseMark}[1]{%
+  \noindent
+  \hypertarget{verse.\ChapterNumber.#1}{%
+    \hyperlink{\ChapterDestination}{\color{Seal}\small\ChapterNumber:#1}%
+  }%
+  \hspace{.48em}{\color{Rule}\leaders\hrule height .26pt\hfill\kern0pt}\par
+  \nobreak\vspace{.25em}%
+}
+\newcommand{\OneVoice}[1]{%
+  \begingroup
+  \rightskip=\dimexpr\textwidth-4.35in\relax plus 1em
+  \fontsize{11}{15.5}\selectfont\noindent #1\par
+  \endgroup
+}
+\newcommand{\Commentary}[1]{%
+  \IfBlankTF{#1}{}{%
+    \smallskip\begingroup\leftskip=1em\color{Copper}\itshape #1\par\endgroup
+  }%
+}
+\NewDocumentCommand{\Verse}{m +m +m +m}{%
+  \par\addvspace{.48em}%
+  \IfBlankTF{#3}{%
+    \Needspace{3.5\baselineskip}%
+    \VerseMark{#1}\OneVoice{#2}%
+  }{%
+    \sbox{\PairedBlock}{%
+      \begin{minipage}[t]{\VerseWidth}
+        \fontsize{10.6}{14.3}\selectfont #2\par
+      \end{minipage}%
+      \hspace{.32in}%
+      \begin{minipage}[t]{\VerseWidth}
+        \fontsize{10.8}{14.3}\selectfont\RaggedRight #3\par
+      \end{minipage}%
+    }%
+    \Needspace{\dimexpr\ht\PairedBlock+\dp\PairedBlock+3\baselineskip\relax}%
+    \VerseMark{#1}%
+    \noindent\usebox{\PairedBlock}\par
+  }%
+  \Commentary{#4}%
+}
+\NewDocumentCommand{\UnalignedVerse}{m +m +m +m}{%
+  \par\addvspace{.85em}\Needspace{5\baselineskip}%
+  \VerseMark{#1}%
+  {\small\itshape\color{Copper}Parallel passages\par}%
+  \nobreak\smallskip\OneVoice{#2}%
+  \IfBlankTF{#3}{}{\smallskip\OneVoice{#3}}%
+  \Commentary{#4}%
+}
+\newcommand{\ChapterImage}[1]{%
+  \par\addvspace{1.2em}%
+  \sbox{\Plate}{\includegraphics[width=\textwidth,height=.68\textheight,keepaspectratio]{#1}}%
+  \Needspace{\dimexpr\ht\Plate+\dp\Plate+1.5\baselineskip\relax}%
+  \noindent\makebox[\textwidth]{\usebox{\Plate}}\par
+  \addvspace{1.2em}%
+}
+
+\providecommand{\ChapterLimit}{120}
+\newcount\ChapterIndex
+\newcommand{\ReadChapters}[3]{%
+  \ChapterIndex=#2\relax
+  \loop\ifnum\ChapterIndex<\numexpr#3+1\relax
+    \ifnum\ChapterIndex<\numexpr\ChapterLimit+1\relax
+      \edef\ChapterFile{build/#1/\ifnum\ChapterIndex<100 0\fi\ifnum\ChapterIndex<10 0\fi\the\ChapterIndex.tex}%
+      \input{\ChapterFile}%
+    \fi
+    \advance\ChapterIndex by 1
+  \repeat
+}
+
+\begin{document}
+\frontmatter
+\Frontispiece
+\cleardoublepage
+\phantomsection\hypertarget{dream.contents}{}%
+\tableofcontents
+\mainmatter
+\Book{石頭記}{1}{80}
+\ReadChapters{01-book-one}{1}{80}
+\ifnum\ChapterLimit>80
+  \Book{後四十回}{81}{120}
+  \ReadChapters{02-book-two}{81}{120}
+\fi
+\end{document}
