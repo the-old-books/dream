@@ -1,0 +1,35 @@
+\providecommand{\OldBooksScriptPath}{../bin/shared/}
+\input{\OldBooksScriptPath script-history-layout.tex}
+\ifdefined\OldBooksScriptHan\else
+  \newjfontfamily\OldBooksPlateHanFace[Renderer=HarfBuzz,Path=../bin/fonts/]{NotoSerifCJKtc-Regular.otf}
+  \newcommand{\OldBooksScriptHan}[1]{{\OldBooksPlateHanFace #1}}
+\fi
+\newcommand{\OldBooksChineseForm}[1]{%
+  \includegraphics[width=.64in,height=.64in,keepaspectratio]{\OldBooksScriptPath script-forms/#1.pdf}}
+\newcommand{\OldBooksChineseColumn}[4]{%
+  \begin{minipage}[t]{.225\textwidth}\centering
+    \OldBooksScriptLabel{#1}%
+    {\footnotesize #2\par}%
+    \vspace{16pt}%
+    \makebox[\linewidth][c]{\raisebox{0pt}[.78in][.16in]{#3}}\par
+    \vspace{13pt}%
+    \makebox[\linewidth][c]{\raisebox{0pt}[.78in][.16in]{#4}}\par
+  \end{minipage}}
+\newcommand{\OldBooksScriptHistory}{%
+  \OldBooksPlate{The Written Character}%
+    {Two characters, four hands. Mountain and sun could be cut into bone, cast in bronze, arranged in seal script, or written in regular script.}%
+    {\noindent
+     \OldBooksChineseColumn{Oracle bone}{Late Shang}%
+       {\OldBooksChineseForm{mountain-oracle}}{\OldBooksChineseForm{sun-oracle}}\hfill
+     \OldBooksChineseColumn{Bronze}{Zhou tradition}%
+       {\OldBooksChineseForm{mountain-bronze}}{\OldBooksChineseForm{sun-bronze}}\hfill
+     \OldBooksChineseColumn{Small seal}{As in the \textit{Shuowen}}%
+       {\OldBooksChineseForm{mountain-seal}}{\OldBooksChineseForm{sun-seal}}\hfill
+     \OldBooksChineseColumn{Regular}{Modern type}%
+       {\fontsize{45}{48}\selectfont\OldBooksScriptHan{山}}%
+       {\fontsize{45}{48}\selectfont\OldBooksScriptHan{日}}%
+     \par\vspace{24pt}%
+     {\fontsize{12}{16}\selectfont\raggedright
+      Writing changed with its tools. Clerical script took shape with the brush and office work. Running, cursive, and regular forms developed alongside one another, and older hands remained in use.\par}}%
+    {The first row is \OldBooksScriptHan{山}, mountain. The second is \OldBooksScriptHan{日}, sun or day.}%
+}

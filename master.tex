@@ -8,6 +8,8 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{adjustbox}
 \usepackage{ragged2e}
 \usepackage{needspace}
 \usepackage{fancyhdr}
@@ -25,6 +27,16 @@
 \definecolor{Seal}{HTML}{902D23}
 \definecolor{Copper}{HTML}{746455}
 \definecolor{Rule}{HTML}{C6B49C}
+\def\CoverTrimWidth{7}
+\def\CoverTrimHeight{10}
+\def\OriginalLanguage{zh-Hant}
+\def\BookTitle{Dream of the Red Chamber}
+\def\VolumeTitle{紅樓夢}
+\input{ld-logo.tex}
+\input{cover-art.tex}
+\def\OldBooksScriptPath{frontmatter/}
+\newcommand{\OldBooksScriptHan}[1]{#1}
+\input{frontmatter/script-history.tex}
 \hypersetup{
   pdftitle={Dream of the Red Chamber},pdfauthor={Cao Xueqin},
   pdfsubject={紅樓夢}
@@ -194,8 +206,13 @@
 }
 
 \begin{document}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+\LogosFrontCover\null
 \frontmatter
 \Frontispiece
+\hypersetup{pageanchor=true}
+\OldBooksScriptHistory
 \cleardoublepage
 \phantomsection\hypertarget{dream.contents}{}%
 \tableofcontents

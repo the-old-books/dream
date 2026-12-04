@@ -7,8 +7,9 @@ chapters 1–56. The remaining chapters continue in Chinese.
 ## Build
 
 Run `make` with Python 3.11 or later, LuaLaTeX, latexmk and qpdf. The
-typesetting uses Source Han Serif TC and Libertinus Serif, with IM FELL
-English SC for the title when installed. The PDF is `build/dream.pdf`.
+typesetting uses Source Han Serif TC, Libertinus Serif and Noto Sans
+Cuneiform, with IM FELL English SC for the title when installed. The PDF
+is `build/dream.pdf`.
 `make open` opens it and `make check` verifies chapter and passage coverage
 with pytest.
 
@@ -46,3 +47,7 @@ translation ends at chapter 56. [Volume I](https://www.gutenberg.org/ebooks/9603
 The illustrated chapter sequence uses the supplied scans of the Lüshun
 Museum album.
 [Illustrations](img/README.md)
+
+The writing-history plate compares historical forms of 山 and 日. The
+series cover uses the Logos Demos mark from We The Nameless.
+[Front-matter sources](frontmatter/README.md)
