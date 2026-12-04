@@ -2,6 +2,8 @@ PYTHON ?= python3
 LATEXMK ?= latexmk
 QPDF ?= qpdf
 OPEN ?= xdg-open
+TEXMFVAR ?= $(CURDIR)/build/texmf-var
+export TEXMFVAR
 
 PDF := build/dream.pdf
 COMMENTARY_DIRS := $(wildcard com com/*/)
@@ -12,6 +14,7 @@ TEXT_INPUTS := $(wildcard scripts/*.py data/* zh/github-huangtuzhi/chapter-* en/
 all: pdf
 
 pdf: build/.text
+	@mkdir -p "$(TEXMFVAR)"
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/latex -jobname=dream master.tex
 	@if test ! -s "$(PDF)" || test build/latex/dream.pdf -nt "$(PDF)"; then \
 	  $(QPDF) --check build/latex/dream.pdf && \
