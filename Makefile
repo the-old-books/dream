@@ -10,10 +10,10 @@ COMMENTARY_DIRS := $(wildcard com com/*/)
 TEXT_INPUTS := $(wildcard scripts/*.py data/* zh/github-huangtuzhi/chapter-* en/bencraft/* com/*/*.tex) \
 	$(COMMENTARY_DIRS) img/chapters
 
-.PHONY: all pdf data align tex validate check open open-pdf clean
-all: pdf
+.PHONY: all pdf build-pdf data align tex validate check open open-pdf clean
+all: build-pdf
 
-pdf: build/.text
+build-pdf: build/.text
 	@mkdir -p "$(TEXMFVAR)"
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/latex -jobname=dream master.tex
 	@if test ! -s "$(PDF)" || test build/latex/dream.pdf -nt "$(PDF)"; then \
@@ -31,8 +31,10 @@ build/.text: $(TEXT_INPUTS)
 check: build/.text
 	$(PYTHON) -m pytest tests
 
-open open-pdf: pdf
+pdf: build-pdf
 	$(OPEN) "$(PDF)"
+
+open open-pdf: pdf
 
 clean:
 	rm -rf build
