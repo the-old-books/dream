@@ -10,7 +10,7 @@ COMMENTARY_DIRS := $(wildcard com com/*/)
 TEXT_INPUTS := $(wildcard scripts/*.py data/* zh/github-huangtuzhi/chapter-* en/bencraft/* com/*/*.tex) \
 	$(COMMENTARY_DIRS) img/chapters
 
-.PHONY: all pdf data align tex validate check open clean
+.PHONY: all pdf data align tex validate check open open-pdf clean
 all: pdf
 
 pdf: build/.text
@@ -31,7 +31,7 @@ build/.text: $(TEXT_INPUTS)
 check: build/.text
 	$(PYTHON) -m pytest tests
 
-open: pdf
+open open-pdf: pdf
 	$(OPEN) "$(PDF)"
 
 clean:
