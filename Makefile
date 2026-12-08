@@ -7,10 +7,14 @@ export TEXMFVAR
 
 PDF := build/dream.pdf
 COMMENTARY_DIRS := $(wildcard com com/*/)
-TEXT_INPUTS := $(wildcard scripts/*.py data/* zh/github-huangtuzhi/chapter-* en/bencraft/* com/*/*.tex) \
+TEXT_INPUTS := scripts/build.py $(wildcard data/* zh/github-huangtuzhi/chapter-* en/bencraft/* com/*/*.tex) \
 	$(COMMENTARY_DIRS) img/chapters
 
-.PHONY: all pdf build-pdf data align tex validate check open open-pdf clean
+PUBLISH_EBOOK ?= 1
+BOOK_RELEASE_FALLBACK := src/root-enterprise/bin/book-release
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/bin/book-release ../../../bin/book-release)),$(BOOK_RELEASE_FALLBACK))
+
+.PHONY: all pdf build-pdf data align tex validate check open open-pdf clean dream-publish dream-ebook book-release-tool
 all: build-pdf
 
 build-pdf: build/.text
@@ -35,6 +39,36 @@ pdf: build-pdf
 	$(OPEN) "$(PDF)"
 
 open open-pdf: pdf
+
+book-release-tool:
+	@if test "$(BOOK_RELEASE)" = "$(BOOK_RELEASE_FALLBACK)" && test ! -d src/root-enterprise; then \
+	    mkdir -p src && git clone --depth 1 --branch master https://github.com/thedynamiclinker/the-root-enterprise.git src/root-enterprise; \
+	fi
+	@test -x "$(BOOK_RELEASE)" || { echo 'Set BOOK_RELEASE to the executable book-release helper.' >&2; exit 1; }
+
+define build-dream-ebook
+	(set -eu; work=$$(mktemp -d build/.dream-ebook.XXXXXX); \
+	    trap 'rm -rf -- "$$work"' EXIT; \
+	    $(PYTHON) scripts/ebook.py > "$$work/book.html"; \
+	    "$(BOOK_RELEASE)" ebook "$$work/book.html" "$(1)" \
+	        --resource-path=. --toc-depth=1 --split-level=1 \
+	        --metadata="title:紅樓夢 · Dream of the Red Chamber" \
+	        --metadata=lang:zh-Hant)
+endef
+
+dream-ebook: data book-release-tool
+	@$(call build-dream-ebook,runtime/dream.epub)
+
+dream-publish: build-pdf book-release-tool
+	@mkdir -p runtime
+	@set -eu; stage=$$(mktemp -d "runtime/.dream-publish.XXXXXX"); \
+	    trap 'rm -rf -- "$$stage"' EXIT; \
+	    "$(BOOK_RELEASE)" vectorize "$(PDF)" "$$stage/dream-vectorized.pdf"; \
+	    if test "$(PUBLISH_EBOOK)" != 0; then \
+	        $(call build-dream-ebook,$$stage/dream.epub); \
+	        mv -f -- "$$stage/dream.epub" runtime/dream.epub; \
+	    fi; \
+	    mv -f -- "$$stage/dream-vectorized.pdf" runtime/dream-vectorized.pdf
 
 clean:
 	rm -rf build

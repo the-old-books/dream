@@ -13,6 +13,11 @@ is `build/dream.pdf`.
 `make open` opens it and `make check` verifies chapter and passage coverage
 with pytest.
 
+Run `make dream-publish` to build an outlined print PDF and a checked EPUB
+in `runtime/`. Set `PUBLISH_EBOOK=0` for the PDF alone, or run `make dream-ebook`
+for the EPUB alone. Print outlining needs Ghostscript, qpdf and Poppler.
+EPUB generation needs Pandoc and EPUBCheck.
+
 Reading blocks use chapter-local addresses such as `001:001`. Chinese prose
 follows the punctuation and paragraph breaks of the reading text. The
 layout retains metrical lines when the source makes them distinguishable.
