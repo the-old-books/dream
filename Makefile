@@ -11,8 +11,8 @@ TEXT_INPUTS := scripts/build.py $(wildcard data/* zh/github-huangtuzhi/chapter-*
 	$(COMMENTARY_DIRS) img/chapters
 
 PUBLISH_EBOOK ?= 1
-BOOK_RELEASE_FALLBACK := src/root-enterprise/bin/book-release
-BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/bin/book-release ../../../bin/book-release)),$(BOOK_RELEASE_FALLBACK))
+BOOK_RELEASE_FALLBACK := src/logos-demos/bin/book-release
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/logos-demos/logos-demos/bin/book-release ../../logos-demos/logos-demos/bin/book-release)),$(BOOK_RELEASE_FALLBACK))
 
 .PHONY: all pdf build-pdf data align tex validate check open open-pdf clean dream-publish dream-ebook book-release-tool
 all: build-pdf
@@ -41,8 +41,8 @@ pdf: build-pdf
 open open-pdf: pdf
 
 book-release-tool:
-	@if test "$(BOOK_RELEASE)" = "$(BOOK_RELEASE_FALLBACK)" && test ! -d src/root-enterprise; then \
-	    mkdir -p src && git clone --depth 1 --branch master https://github.com/thedynamiclinker/the-root-enterprise.git src/root-enterprise; \
+	@if test "$(BOOK_RELEASE)" = "$(BOOK_RELEASE_FALLBACK)" && test ! -d src/logos-demos; then \
+	    mkdir -p src && git clone --depth 1 --branch master https://github.com/logos-demos/logos-demos.git src/logos-demos; \
 	fi
 	@test -x "$(BOOK_RELEASE)" || { echo 'Set BOOK_RELEASE to the executable book-release helper.' >&2; exit 1; }
 

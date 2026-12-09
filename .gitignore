@@ -3,6 +3,7 @@
 /build/
 /runtime/
 /src/root-enterprise/
+/src/logos-demos/
 /.obsidian/
 /.pytest_cache/
 /.venv/
