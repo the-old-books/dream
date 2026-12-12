@@ -12,7 +12,7 @@ TEXT_INPUTS := scripts/build.py $(wildcard data/* zh/github-huangtuzhi/chapter-*
 
 PUBLISH_EBOOK ?= 1
 BOOK_RELEASE_FALLBACK := src/logos-demos/bin/book-release
-BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/logos-demos/logos-demos/bin/book-release ../../logos-demos/logos-demos/bin/book-release)),$(BOOK_RELEASE_FALLBACK))
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/thedynamiclinker/logos-demos/bin/book-release ../../thedynamiclinker/logos-demos/bin/book-release)),$(BOOK_RELEASE_FALLBACK))
 
 .PHONY: all pdf build-pdf data align tex validate check open open-pdf clean dream-publish dream-ebook book-release-tool
 all: build-pdf
